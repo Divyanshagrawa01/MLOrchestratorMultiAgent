@@ -1,0 +1,13 @@
+{
+    "model_name": "logistic_regression",
+    "best_parameters": {
+        "model__C": 0.01
+    },
+    "baseline_cv_score": 0.8229993130629578,
+    "optimized_cv_score": 0.8446244188262616,
+    "final_cv_score": 0.8446244188262616,
+    "optimization_improved": true,
+    "optimization_time": 0.7535,
+    "model_path": "models/logistic_regression_optimized_pipeline.joblib",
+    "optimized_model": "Pipeline(steps=[('preprocessor',\n                 ColumnTransformer(transformers=[('numerical',\n                                                  Pipeline(steps=[('imputer',\n                                                                   SimpleImputer(strategy='median')),\n                                                                  ('scaler',\n                                                                   StandardScaler())]),\n                                                  ['age', 'sex', 'cp',\n                                                   'trestbps', 'chol', 'fbs',\n                                                   'restecg', 'thalach',\n                                                   'exang', 'oldpeak', 'slope',\n                                                   'ca', 'thal'])])),\n                ('model', LogisticRegression(C=0.01, max_iter=1000))])"
+}

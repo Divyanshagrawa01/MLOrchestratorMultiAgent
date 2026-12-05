@@ -1,0 +1,11 @@
+langgraph
+langchain
+langchain-openai
+python-dotenv
+pandas
+numpy
+scikit-learn
+joblib
+streamlit
+matplotlib
+seaborn

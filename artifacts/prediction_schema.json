@@ -1,0 +1,97 @@
+{
+    "problem_type": "classification",
+    "target_column": "target",
+    "features": [
+        {
+            "name": "age",
+            "required": true,
+            "type": "numeric",
+            "min": 29.0,
+            "max": 77.0
+        },
+        {
+            "name": "sex",
+            "required": true,
+            "type": "numeric",
+            "min": 0.0,
+            "max": 1.0
+        },
+        {
+            "name": "cp",
+            "required": true,
+            "type": "numeric",
+            "min": 0.0,
+            "max": 3.0
+        },
+        {
+            "name": "trestbps",
+            "required": true,
+            "type": "numeric",
+            "min": 94.0,
+            "max": 200.0
+        },
+        {
+            "name": "chol",
+            "required": true,
+            "type": "numeric",
+            "min": 126.0,
+            "max": 564.0
+        },
+        {
+            "name": "fbs",
+            "required": true,
+            "type": "numeric",
+            "min": 0.0,
+            "max": 1.0
+        },
+        {
+            "name": "restecg",
+            "required": true,
+            "type": "numeric",
+            "min": 0.0,
+            "max": 2.0
+        },
+        {
+            "name": "thalach",
+            "required": true,
+            "type": "numeric",
+            "min": 71.0,
+            "max": 202.0
+        },
+        {
+            "name": "exang",
+            "required": true,
+            "type": "numeric",
+            "min": 0.0,
+            "max": 1.0
+        },
+        {
+            "name": "oldpeak",
+            "required": true,
+            "type": "numeric",
+            "min": 0.0,
+            "max": 6.2
+        },
+        {
+            "name": "slope",
+            "required": true,
+            "type": "numeric",
+            "min": 0.0,
+            "max": 2.0
+        },
+        {
+            "name": "ca",
+            "required": true,
+            "type": "numeric",
+            "min": 0.0,
+            "max": 3.0
+        },
+        {
+            "name": "thal",
+            "required": true,
+            "type": "numeric",
+            "min": 1.0,
+            "max": 3.0
+        }
+    ]
+}

@@ -1,0 +1,50 @@
+{
+    "problem_type": "classification",
+    "target_column": "target",
+    "feature_columns": [
+        "age",
+        "sex",
+        "cp",
+        "trestbps",
+        "chol",
+        "fbs",
+        "restecg",
+        "thalach",
+        "exang",
+        "oldpeak",
+        "slope",
+        "ca",
+        "thal"
+    ],
+    "excluded_columns": [
+        "target"
+    ],
+    "reasoning": "The dataset contains a binary target column named 'target' with values 0/1, indicating absence/presence of heart disease. This is a classic binary classification setup. There are 13 input features (numeric) and no categorical features, with no missing values reported. The target is not a feature and should be excluded from feature_columns. Shape is 270 samples by 14 columns total (13 features + 1 target).",
+    "preprocessing_recommendations": [
+        "Verify target distribution to assess class balance.",
+        "No categorical encoding is required since there are no categorical features.",
+        "There are no missing values per the dataset; proceed without imputation, but verify during data splitting.",
+        "Scale features when using distance-based or regularized linear models (e.g., StandardScaler for Logistic Regression, SVM). Tree-based models (Random Forest, Gradient Boosting) are less sensitive to scaling but can still benefit from standardized inputs in some cases.",
+        "Use a stratified train/test split and/or cross-validation to preserve class proportions across folds.",
+        "When using scaling, fit transformers only on the training data within cross-validation to avoid data leakage.",
+        "Consider feature engineering or interaction terms if domain knowledge suggests (e.g., BMI proxy via other features is not available).",
+        "Monitor for outliers in features like chol and trestbps; consider robust scaling if they adversely affect model performance.",
+        "Evaluate with metrics suitable for binary classification (accuracy, AUC/ROC, F1) and perform calibration checks if probabilistic outputs are needed."
+    ],
+    "recommended_algorithms": [
+        "Logistic Regression (with L1/L2 regularization)",
+        "Random Forest",
+        "Gradient Boosting (e.g., GradientBoostingClassifier)",
+        "Support Vector Machine (RBF kernel) with appropriate scaling",
+        "XGBoost/LightGBM (if available in your environment)",
+        "K-Nearest Neighbors as a baseline (with scaling)"
+    ],
+    "potential_issues": [
+        "Small dataset size (270 samples) increases risk of overfitting; use cross-validation and regularization.",
+        "Unknown class distribution; check for potential imbalance between target=0 and target=1 and apply class_weight or resampling if needed.",
+        "No missing values reported, but validate during preprocessing as real-world data may contain missing entries.",
+        "No categorical features; if new data introduces categories, ensure proper encoding (not applicable here but monitor for dataset drift).",
+        "Possible feature multicollinearity among clinical measurements (e.g., cholesterol, blood pressure proxies); consider feature importance analysis or regularization to mitigate issues for linear models.",
+        "Data provenance and representativeness should be reviewed to ensure generalization beyond the current sample."
+    ]
+}
